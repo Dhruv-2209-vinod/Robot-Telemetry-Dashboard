@@ -7,6 +7,10 @@ def check_alerts(df: pd.DataFrame) -> list[str]:
         return ["No telemetry data is available."]
     for robot_id, rows in df.groupby("robot_id"):
         latest = rows.sort_values("timestamp").iloc[-1]
+        if latest["obstacles_detected"] >= 3:
+            alerts.append(
+                f"WARNING: {robot_id} detected {latest['obstacles_detected']} obstacles in its latest reading."
+            )
         if latest["battery"] < 10:
             alerts.append(f"CRITICAL: {robot_id} battery is {latest['battery']}%. Charge immediately.")
         elif latest["battery"] < 25:
