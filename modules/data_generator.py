@@ -40,6 +40,6 @@ def save_telemetry(df: pd.DataFrame, output_file: Path = OUTPUT_FILE) -> Path:
     return output_file
 
 if __name__ == "__main__":
-    data = generate_telemetry()
+    data = generate_telemetry(readings_per_robot=40)
     path = save_telemetry(data)
     print(f"Generated {len(data)} readings. CSV saved to: {path}")
