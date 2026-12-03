@@ -34,3 +34,13 @@ def get_zone_summary(df: pd.DataFrame) -> pd.DataFrame:
         robots=("robot_id", "nunique"), tasks=("tasks_completed", "sum"),
         obstacles=("obstacles_detected", "sum")
     ).reset_index()
+
+def get_robot_ranking(df: pd.DataFrame) -> pd.DataFrame:
+    ranking = df.groupby("robot_id").agg(
+        total_tasks=("tasks_completed", "sum"),
+        total_distance=("distance", "max"),
+        average_battery=("battery", "mean")
+    ).reset_index()
+    ranking = ranking.sort_values(by="total_tasks", ascending=False)
+    ranking.insert(0, "rank", range(1, len(ranking) + 1))
+    return ranking.round(2)
