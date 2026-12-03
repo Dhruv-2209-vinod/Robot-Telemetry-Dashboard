@@ -1,1 +1,4 @@
-pandas>=2.0\nnumpy>=1.24\nmatplotlib>=3.7\nstreamlit>=1.30\n
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.7
+streamlit>=1.30
