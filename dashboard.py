@@ -33,7 +33,8 @@ st.subheader("Robot performance")
 left, right = st.columns(2)
 with left:
     fig, ax = plt.subplots()
-    ax.bar(summary["robot_id"], summary["average_battery"])
+    bars = ax.bar(summary["robot_id"], summary["average_battery"])
+    ax.bar_label(bars, fmt="%.1f%%")
     ax.set_title("Average battery by robot")
     ax.set_ylabel("Battery (%)")
     ax.set_ylim(0, 100)
@@ -41,12 +42,23 @@ with left:
     plt.close(fig)
 with right:
     fig, ax = plt.subplots()
-    ax.bar(summary["robot_id"], summary["maximum_temperature"])
+    bars = ax.bar(summary["robot_id"], summary["maximum_temperature"])
+    ax.bar_label(bars, fmt="%.1f°C")
     ax.set_title("Maximum temperature by robot")
     ax.set_ylabel("Temperature (°C)")
     st.pyplot(fig)
     plt.close(fig)
 
+st.subheader("Tasks completed by robot")
+task_summary = filtered.groupby("robot_id")["tasks_completed"].sum()
+
+fig, ax = plt.subplots()
+ax.bar(task_summary.index, task_summary.values, color="steelblue")
+ax.set_title("Tasks Completed by Robot")
+ax.set_xlabel("Robot ID")
+ax.set_ylabel("Tasks Completed")
+st.pyplot(fig)
+plt.close(fig)
 st.subheader("Battery history")
 robot = st.selectbox("Select robot", sorted(filtered["robot_id"].unique()))
 history = get_battery_history(filtered, robot)
@@ -60,9 +72,9 @@ st.pyplot(fig)
 plt.close(fig)
 
 st.subheader("Robot summary")
-st.dataframe(summary, use_container_width=True)
+st.dataframe(summary, width="stretch")
 st.subheader("Warehouse zone summary")
-st.dataframe(get_zone_summary(filtered), use_container_width=True)
+st.dataframe(get_zone_summary(filtered), width="stretch")
 st.subheader("System alerts")
 for alert in check_alerts(filtered):
     if alert.startswith("CRITICAL"):
@@ -72,4 +84,10 @@ for alert in check_alerts(filtered):
     else:
         st.success(alert)
 with st.expander("View raw telemetry data"):
-    st.dataframe(filtered, use_container_width=True)
+    st.dataframe(filtered, width="stretch")
+st.download_button(
+    label="Download Telemetry CSV",
+    data=filtered.to_csv(index=False),
+    file_name="robot_telemetry.csv",
+    mime="text/csv"
+)
