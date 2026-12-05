@@ -1,34 +1,49 @@
 # S15 – Mission Telemetry Analytics Dashboard
 
-Python Programming and Applications — Course Project, Group 13  
+**Python Programming and Applications — Course Project, Group 13**  
 III Semester R&AI, School of ECE, REVA University
 
-Software-only Python project that simulates warehouse robots, analyses their telemetry data, and displays the results through an interactive Streamlit dashboard with alerts.
+## 1. About the Project
 
-## Team
+The Mission Telemetry Analytics Dashboard is a Python-based project that simulates and monitors a fleet of five warehouse robots. It generates simulated telemetry readings, analyses robot performance, identifies abnormal conditions, and displays the results through an interactive Streamlit dashboard.
+
+## 2. Problem Statement
+
+Warehouse robots perform tasks such as transporting materials and moving goods between different zones. Monitoring their battery levels, speed, temperature, and operational status is important for identifying potential problems.
+
+Our project demonstrates how robot telemetry data can be generated, analysed, and visualized to help monitor robot performance and detect possible operational issues.
+
+## 3. Project Objectives
+
+- Generate simulated telemetry data for five warehouse robots.
+- Store and manage readings using Pandas.
+- Analyse robot performance and operational statistics.
+- Detect abnormal conditions using an alert system.
+- Display telemetry information through an interactive dashboard.
+- Visualize robot performance using graphs and charts.
+
+## 4. Technologies and Libraries
+
+| Library | Purpose |
+|---|---|
+| NumPy | Generates simulated telemetry readings |
+| Pandas | Data handling and analysis |
+| Streamlit | Interactive dashboard development |
+| Matplotlib | Graphs and data visualization |
+
+## 5. Team Members
 
 | Name | SRN | GitHub | Responsibility |
 |---|---|---|---|
-| Dhruv Vinod | R25EV010 | [@Dhruv-2209-vinod](https://github.com/Dhruv-2209-vinod) | Data Generation |
-| Shreya BY | R25EV049 | [@Shreya-1012](https://github.com/Shreya-1012) | Data Analytics |
-| Aaditya Suraj | R25EV001 | [@aadityasuraj776](https://github.com/aadityasuraj776) | Dashboard Development |
-| Adhidev Pradeepkumar | R25EV002 | [@adhidevpradeep8525-cell](https://github.com/adhidevpradeep8525-cell) | Alerts and Integration |
+| Dhruv Vinod | R25EV010 | [Dhruv-2209-vinod](https://github.com/Dhruv-2209-vinod) | Data Generation |
+| Shreya BY | R25EV049 | [Shreya-1012](https://github.com/Shreya-1012) | Data Analytics |
+| Aaditya Suraj | R25EV001 | [aadityasuraj776](https://github.com/aadityasuraj776) | Dashboard Development |
+| Adhidev Pradeepkumar | R25EV002 | [adhidevpradeep8525-cell](https://github.com/adhidevpradeep8525-cell) | Alerts and Integration |
 
-## What This Project Does
-
-This project simulates telemetry data from five warehouse robots. It generates readings such as battery level, speed, temperature, distance travelled, tasks completed, obstacles detected, robot status, and warehouse zone. Python libraries are used to generate, organize, and analyse the data. A Streamlit dashboard displays the results using tables, graphs, performance metrics, and alerts, helping users monitor the simulated robot fleet.
-
-## Libraries Used
-
-- **NumPy:** Generates simulated robot telemetry readings.
-- **Pandas:** Organizes, stores, reads, and analyses telemetry data.
-- **Streamlit:** Builds the interactive dashboard.
-- **Matplotlib:** Creates graphs and charts for data visualization.
-
-## Project Structure
+## 6. Project Structure
 
 ```text
-S15-Mission-Telemetry-Analytics-Dashboard/
+ppa-project-13/
 │
 ├── data/
 │   └── robot_telemetry.csv
@@ -43,49 +58,82 @@ S15-Mission-Telemetry-Analytics-Dashboard/
 └── README.md
 ```
 
-## How to Run It
+## 7. Installation and Execution
 
-### Run on Windows (VS Code Terminal / PowerShell)
+### Requirements
 
-1. Open the project folder in VS Code.
-2. Select **Terminal → New Terminal**.
-3. Run the following commands one at a time:
+- Python 3
+- Visual Studio Code (recommended)
+- Required Python libraries listed in `requirements.txt`
+
+### Steps to Run
+
+Open the project folder in VS Code and open a terminal.
+
+Create a virtual environment:
 
 ```powershell
 py -m venv .venv
+```
+
+Activate it:
+
+```powershell
 .\.venv\Scripts\Activate.ps1
+```
+
+Install the required libraries:
+
+```powershell
 py -m pip install -r requirements.txt
+```
+
+Generate the robot telemetry dataset:
+
+```powershell
 py -m modules.data_generator
+```
+
+Launch the Streamlit dashboard:
+
+```powershell
 py -m streamlit run dashboard.py
 ```
 
-If activation is blocked, run:
+The dashboard will open in your web browser.
+
+If PowerShell blocks virtual environment activation, run:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
 ```
 
-If `py` is not recognised, install Python from https://www.python.org/downloads/, select **Add python.exe to PATH**, and restart VS Code.
+## 8. Dashboard Screenshots
 
-## Important Note
+Screenshots of the completed dashboard will be added here.
 
-Keep the CSV column names unchanged:
+<!-- Add dashboard screenshots in this section -->
 
-`timestamp, robot_id, speed, battery, temperature, distance, tasks_completed, obstacles_detected, status, zone`
+## 9. Data Source
 
-The project currently uses simulated telemetry data, not readings collected from physical robots.
+The project uses synthetic telemetry data generated using Python and NumPy. The readings simulate robot parameters such as battery level, speed, temperature, distance travelled, tasks completed, obstacles detected, status, and warehouse zone.
 
-## Git Collaboration
+The project does not currently collect data from physical robots.
 
-Each member works on their own Git branch, commits and pushes their changes, and then opens a Pull Request to the `main` branch.
+## 10. Git Collaboration
 
-**Do not perform normal project work directly on `main`.**
+Each team member works on an individual Git branch. Changes are committed and pushed to GitHub, followed by Pull Requests to merge the work into the `main` branch.
 
-## Milestones
+Normal project development is carried out on individual branches rather than directly on `main`.
 
-- [x] M0 – Team charter and repository setup
-- [x] M1 – Data generation and CSV creation
-- [x] M2 – Data analytics using Pandas
-- [x] M3 – Alert detection and integration
-- [x] M4 – Streamlit dashboard and data visualization
+## 11. Future Scope
+
+- Integration with actual warehouse robots and sensors.
+- Real-time telemetry collection.
+- Database integration for long-term data storage.
+- Advanced predictive maintenance and performance analysis.
+
+## 12. Conclusion
+
+The project demonstrates how Python libraries can be used to generate, process, analyse, and visualize simulated robot telemetry data. The dashboard provides a convenient way to monitor a fleet of warehouse robots and identify potential operational issues.
