@@ -111,9 +111,27 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 ## 8. Dashboard Screenshots
 
-Screenshots of the completed dashboard will be added here.
+### Dashboard Output 01
+![Dashboard 01](screenshots/01.png)
 
-<!-- Add dashboard screenshots in this section -->
+### Dashboard Output 02
+![Dashboard 02](screenshots/02.png)
+
+### Dashboard Output 03
+![Dashboard 03](screenshots/03.png)
+
+### Dashboard Output 04
+![Dashboard 04](screenshots/04.png)
+
+### Dashboard Output 05
+![Dashboard 05](screenshots/05.png)
+
+### Dashboard Output 06
+![Dashboard 06](screenshots/06.png)
+
+### Dashboard Output 07
+![Dashboard 07](screenshots/07.png)
+
 
 ## 9. Data Source
 
